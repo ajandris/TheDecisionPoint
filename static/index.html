@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Decision Point — AI Decision Intelligence</title>
+  <meta name="description" content="AI-powered Decision Intelligence Platform for evaluating choices through Pros & Cons, Comparison Matrices, and SWOT Analysis." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-background">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-scale-balanced"></i>
+        </div>
+        <div class="brand-text">
+          <span class="title">The Decision Point</span>
+          <span class="subtitle">AI Decision Intelligence</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div id="apiStatusBadge" class="api-status-badge">
+          <span class="status-dot"></span>
+          <span id="apiStatusText">Checking Engine...</span>
+        </div>
+        <button id="btnHistory" class="btn-secondary btn-icon-text">
+          <i class="fa-solid fa-clock-rotate-left"></i> History
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    
+    <!-- Hero Header -->
+    <section class="hero-section">
+      <h1 class="hero-title">Make High-Stakes Decisions with <span class="text-gradient">Clarity & Precision</span></h1>
+      <p class="hero-description">
+        Compare multiple choices objectively. Harness AI to analyze Pros & Cons, build multi-criteria Comparison Matrices, and generate SWOT breakdowns in seconds.
+      </p>
+    </section>
+
+    <!-- Preset Templates Toolbar -->
+    <section class="preset-section">
+      <span class="preset-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Preset Examples:</span>
+      <div class="preset-pills">
+        <button class="preset-btn" data-preset="tech">💻 React vs Vue vs Svelte</button>
+        <button class="preset-btn" data-preset="career">🚀 Switch Role vs Stay & Grow</button>
+        <button class="preset-btn" data-preset="relocate">🌆 Move City vs Stay Local</button>
+        <button class="preset-btn" data-preset="car">🚗 Electric Vehicle vs Hybrid vs ICE</button>
+      </div>
+    </section>
+
+    <!-- Decision Input Card -->
+    <section class="card input-card">
+      <form id="decisionForm">
+        <div class="form-group">
+          <label for="decisionQuery" class="form-label">
+            <i class="fa-solid fa-circle-question"></i> What decision do you need to make?
+          </label>
+          <input 
+            type="text" 
+            id="decisionQuery" 
+            class="form-input" 
+            placeholder="e.g. Should our startup migrate from AWS to self-hosted Kubernetes?" 
+            required 
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="contextInput" class="form-label">
+            <i class="fa-solid fa-align-left"></i> Context & Constraints <span class="label-optional">(Optional)</span>
+          </label>
+          <textarea 
+            id="contextInput" 
+            class="form-textarea" 
+            rows="2" 
+            placeholder="Add relevant budget, timeline, team skills, personal preferences, or key priorities..."
+          ></textarea>
+        </div>
+
+        <!-- Options Container (Dynamic N-Options) -->
+        <div class="form-group">
+          <div class="options-header">
+            <label class="form-label">
+              <i class="fa-solid fa-list-check"></i> Options to Compare <span class="badge-count" id="optionsCountBadge">2 Options</span>
+            </label>
+            <button type="button" id="btnAddOption" class="btn-small btn-outline">
+              <i class="fa-solid fa-plus"></i> Add Option
+            </button>
+          </div>
+          <div id="optionsList" class="options-grid">
+            <!-- Dynamic Option Inputs inserted via JS -->
+          </div>
+        </div>
+
+        <!-- Focus Mode Selector -->
+        <div class="form-group">
+          <label class="form-label"><i class="fa-solid fa-eye"></i> Preferred View Focus</label>
+          <div class="mode-selector">
+            <label class="mode-card active">
+              <input type="radio" name="viewMode" value="dashboard" checked />
+              <div class="mode-content">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Master Suite</span>
+              </div>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="viewMode" value="pros_cons" />
+              <div class="mode-content">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Pros & Cons</span>
+              </div>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="viewMode" value="comparison" />
+              <div class="mode-content">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Matrix Table</span>
+              </div>
+            </label>
+            <label class="mode-card">
+              <input type="radio" name="viewMode" value="swot" />
+              <div class="mode-content">
+                <i class="fa-solid fa-grip"></i>
+                <span>SWOT Analysis</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button type="submit" id="btnSubmit" class="btn-primary">
+            <span class="btn-text"><i class="fa-solid fa-brain"></i> Analyze Decision</span>
+            <span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i> Processing AI Analysis...</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Refusal / Safety Alert Banner (Hidden by default) -->
+    <section id="refusalSection" class="refusal-card hidden">
+      <div class="refusal-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="refusal-body">
+        <h3 id="refusalTitle" class="refusal-title">Input Flagged</h3>
+        <p id="refusalReason" class="refusal-reason"></p>
+        <div class="refusal-suggestion-box">
+          <i class="fa-solid fa-lightbulb"></i>
+          <span id="refusalSuggestion"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Section (Hidden until submitted) -->
+    <section id="resultsSection" class="results-section hidden">
+      
+      <!-- Executive Winner Banner -->
+      <div class="winner-banner">
+        <div class="winner-header">
+          <div class="winner-badge">
+            <i class="fa-solid fa-trophy"></i> AI Top Recommendation
+          </div>
+          <div class="confidence-pill" id="confidencePill">
+            <i class="fa-solid fa-shield-check"></i> <span id="confidenceVal">88%</span> Confidence
+          </div>
+        </div>
+        <div class="winner-title-row">
+          <h2 id="winningOptionTitle" class="winning-title">Option A</h2>
+          <div class="winner-score-box">
+            <span class="score-num" id="winningScoreNum">92</span>
+            <span class="score-label">/ 100 Score</span>
+          </div>
+        </div>
+        <p id="executiveSummary" class="executive-summary"></p>
+        <div class="recommendation-reason">
+          <i class="fa-solid fa-circle-info"></i>
+          <strong id="keyReasonText"></strong>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs for Analysis Views -->
+      <div class="view-tabs">
+        <button class="tab-btn active" data-tab="tabOverview">
+          <i class="fa-solid fa-chart-pie"></i> Executive Overview
+        </button>
+        <button class="tab-btn" data-tab="tabProsCons">
+          <i class="fa-solid fa-scale-unbalanced-flip"></i> Pros & Cons
+        </button>
+        <button class="tab-btn" data-tab="tabMatrix">
+          <i class="fa-solid fa-table"></i> Comparison Matrix
+        </button>
+        <button class="tab-btn" data-tab="tabSWOT">
+          <i class="fa-solid fa-cubes-stacked"></i> SWOT Analysis
+        </button>
+        <button class="tab-btn" data-tab="tabNextSteps">
+          <i class="fa-solid fa-list-check"></i> Next Steps
+        </button>
+      </div>
+
+      <!-- TAB 1: EXECUTIVE OVERVIEW -->
+      <div id="tabOverview" class="tab-content active">
+        <div class="overview-grid">
+          <!-- Scores Summary Cards -->
+          <div id="overviewScoreCards" class="score-cards-row"></div>
+
+          <!-- Sensitivity & Weight Tuner Card -->
+          <div class="card tuner-card">
+            <div class="card-header">
+              <h3><i class="fa-solid fa-sliders"></i> Interactive Criteria Sensitivity Tuner</h3>
+              <p class="card-subtitle">Adjust the weight of criteria to see live recalculated option scores.</p>
+            </div>
+            <div id="tunerSliders" class="tuner-sliders-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROS & CONS -->
+      <div id="tabProsCons" class="tab-content">
+        <div id="prosConsContainer" class="pros-cons-grid"></div>
+      </div>
+
+      <!-- TAB 3: COMPARISON MATRIX TABLE -->
+      <div id="tabMatrix" class="tab-content">
+        <div class="card matrix-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-table-cells"></i> Multi-Criteria Comparison Matrix</h3>
+            <p class="card-subtitle">Detailed scoring across key decision dimensions.</p>
+          </div>
+          <div class="table-wrapper">
+            <table class="matrix-table" id="comparisonTable">
+              <thead>
+                <tr id="matrixHeaderRow"></tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SWOT ANALYSIS -->
+      <div id="tabSWOT" class="tab-content">
+        <div id="swotSelectorContainer" class="swot-selector-row"></div>
+        <div id="swotQuadrantsGrid" class="swot-grid"></div>
+      </div>
+
+      <!-- TAB 5: NEXT STEPS -->
+      <div id="tabNextSteps" class="tab-content">
+        <div class="card nextsteps-card">
+          <div class="card-header">
+            <h3><i class="fa-solid fa-rocket"></i> Actionable Execution Roadmap</h3>
+            <p class="card-subtitle">Recommended immediate steps to validate and implement this decision.</p>
+          </div>
+          <ul id="nextStepsList" class="steps-list"></ul>
+        </div>
+      </div>
+
+      <!-- Actions Bar -->
+      <div class="export-actions-bar">
+        <button id="btnExportMarkdown" class="btn-secondary">
+          <i class="fa-solid fa-file-code"></i> Copy Markdown Report
+        </button>
+        <button id="btnExportJSON" class="btn-secondary">
+          <i class="fa-solid fa-download"></i> Download JSON Data
+        </button>
+        <button id="btnPrint" class="btn-secondary">
+          <i class="fa-solid fa-print"></i> Print / Save PDF
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Saved History Modal -->
+  <div id="historyModal" class="modal-overlay hidden">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-clock-rotate-left"></i> Saved Decision History</h3>
+        <button id="btnCloseHistory" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <div class="modal-footer">
+        <button id="btnClearHistory" class="btn-danger btn-small">Clear History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>The Decision Point &copy; 2026 — Built with FastAPI & Modern AI Intelligence.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
